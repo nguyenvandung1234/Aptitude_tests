@@ -1,0 +1,161 @@
+﻿@using Microsoft.AspNetCore.Razor.Language
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@model Project_sem_3.Models.Answer
+@{
+    ViewData["Title"] = "Add Answer";
+    Layout = "_Admin";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+    <h6 class="fw-semibold mb-0">Add New Answer</h6>
+    <ul class="d-flex align-items-center gap-2">
+        <li class="fw-medium">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+                class="d-flex align-items-center gap-1 hover-text-primary">
+                <iconify-icon icon="solar:home-smile-angle-outline" class="icon text-lg"></iconify-icon>
+                Home
+            </a>
+        </li>
+        <li>-</li>
+        <li class="fw-medium">Add Answer</li>
+    </ul>
+</div>
+
+<div class="card border-0 shadow-sm radius-12">
+    <div class="card-body p-24">
+        <div class="row justify-content-center">
+            <div class="col-xxl-6 col-xl-8 col-lg-10">
+                <form asp-area="Admin" asp-controller="Answers" asp-action="Create" method="post">
+                    <input type="hidden" name="questionId" value="@ViewBag.QuestionId" />
+
+                    <div class="mb-20">
+                        <label class="form-label fw-semibold text-primary-light text-sm mb-8">
+                            Question:
+                        </label>
+                        <div class="form-control bg-light">
+                            @Html.Raw(ViewBag.QuestionTitle)
+                        </div>
+                    </div>
+
+                    <!-- Answer Content -->
+                    <div class="mb-20">
+                        <label class="form-label"><b>Answer Content</b> <span class="text-danger">*</span></label>
+                        <textarea asp-for="AnswerContent" class="form-control"></textarea>
+                        <span asp-validation-for="AnswerContent" class="text-danger"></span>
+                    </div>
+
+                    <!-- Correct / Incorrect -->
+                    <div class="mb-20">
+                        <label asp-for="Correctly" class="form-label fw-semibold text-primary-light text-sm mb-8">
+                            Is Correct Answer?
+                        </label>
+                        <select asp-for="Correctly" class="form-select radius-8" required>
+                            <option value="">-- Select --</option>
+                            <option value="true">Correct</option>
+                            <option value="false">Incorrect</option>
+                        </select>
+                        <span asp-validation-for="Correctly" class="text-danger"></span>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-20">
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Status</label>
+                            <div class="form-check form-switch">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="statusSwitch"
+                                       name="Status"
+                                       value="1"
+                                @(Model != null && Model.Status == 1 ? "checked" : "") />
+                                <label class="form-check-label" for="statusSwitch">
+                                    @(Model != null && Model.Status == 1 ? "Active" : "Inactive")
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
+                        <a asp-action="Answers" asp-controller="Question" asp-route-questionId="@ViewBag.QuestionId"
+                            class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-56 py-11 radius-8 text-decoration-none">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                            class="btn btn-primary border border-primary-600 text-md px-56 py-12 radius-8">
+                            Add New
+                        </button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleStatusLabel(checkbox) {
+        const label = document.getElementById('statusLabel');
+        if (checkbox.checked) {
+            label.textContent = 'Active';
+        } else {
+            label.textContent = 'Inactive';
+        }
+    }
+</script>
+
+@section Scripts {
+    <!-- jQuery must load first -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Then load jQuery-dependent plugins -->
+    <script src="~/lib/jqueryui/jquery-ui.min.js"></script>
+    <script src="~/elfinder/js/elfinder.min.js"></script>
+
+    <!-- Finally load CKEditor -->
+    <script src="~/ckeditor/ckeditor.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Open elFinder file manager (if #btnBrowse exists)
+            if ($('#btnBrowse').length > 0) {
+                $('#btnBrowse').click(function () {
+                    $('<div id="elfinder" />').dialogelfinder({
+                        url: '/file-manager/connector',
+                        baseUrl: "/elfinder/",
+                        width: 840,
+                        height: 450,
+                        destroyOnClose: true,
+                        title: 'File Manager',
+                        getFileCallback: function (files, fm) {
+                            $('#Contact').val('/' + files[0].path);
+                            $('#ContactView').attr('src', '/' + files[0].path);
+                        },
+                        commandsOptions: {
+                            getfile: {
+                                multiple: false,
+                                oncomplete: 'close'
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Initialize CKEditor
+            if (document.getElementById('AnswerContent')) {
+                CKEDITOR.replace('AnswerContent');
+                $('form').on('submit', function () {
+                    for (instance in CKEDITOR.instances) {
+                        CKEDITOR.instances[instance].updateElement();
+                    }
+                });
+
+            }
+        });
+    </script>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

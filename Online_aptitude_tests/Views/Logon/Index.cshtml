@@ -1,0 +1,43 @@
+﻿
+<div id="candidate-login" class="page" style="font-family: Arial, sans-serif; background: #f0f4f8; min-height: 100vh; display: flex; justify-content: center; align-items: center;">
+    <div class="login-container" style="width: 400px;">
+        <div class="login-box" style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <h2 class="login-title" style="text-align: center; color: #2d3436;">🎓 Login system</h2>
+            <p class="login-subtitle" style="text-align: center; color: #636e72; margin-bottom: 15px;">
+
+                Welcome to the online aptitude test system
+            </p>
+
+            <!-- Thông báo lỗi -->
+            @if (ViewBag.Error != null)
+            {
+                <div class="error-box" style="background-color: #ffecec; border: 1px solid #ff6b6b; color: #c0392b; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; text-align:center;">
+                    ⚠️ @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Index" asp-controller="Logon" method="post">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Username</label>
+                    <input type="text" name="username" placeholder="Enter username..."
+                           style="width: 100%; padding: 10px; border: 1px solid #dcdde1; border-radius: 6px;" />
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">
+                        Password
+                    </label>
+                    <input type="password" name="password" placeholder="Enter password..."
+                           style="width: 100%; padding: 10px; border: 1px solid #dcdde1; border-radius: 6px;" />
+                </div>
+
+         
+
+                <button type="submit" class="btn-login"
+                        style="width: 100%; background-color: #0984e3; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+                    Log in
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
